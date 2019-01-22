@@ -9,7 +9,7 @@ $ rm -rf ~/hadoopdata/hdfs/namenode
 $ rm -rf ~/hadoopdata/hdfs/datanode
 ```
 
-### Configuring the master node
+### Building Hadoop cluster network with a master node and slave nodes
 1. Stop all Hadoop daemons. Verify if all daemons are terminated.
 ```
 $ stop-yarn.sh
@@ -22,8 +22,11 @@ A. Edit hostname file
 
    $ sudo vi /etc/hostname
 
-B. Add host name 
+B. Add host name for master/slave 
    master
+   
+Note: This step also applies when creating a host name for slave nodes. For example: slave1, slave2, slave3, etc...
+
 
 C. Echo active hostname
    $ hostnamectl
@@ -44,6 +47,52 @@ Enter IP address for each host name. Example given below for a master and 4 slav
         10.14.205.14     slave4
 ```
 
+4. Repeat Step 1 to 3 for slave nodes
 
+### Test the network connectivity of master/slaves nodes in the cluster
+1. Test connection
 ```
+$ ssh hduser@slave1
 
+NOTE: You will be prompted with a password and a confirmation that the node will be permanently added to the list of known hosts.
+```
+2. Repeat step 1 for testing connectivity to other nodes
+
+3. Make a passwordless system by copying the master's ssh RSA key to slave nodes
+```
+$ ssh-keygen -t rsa -P ""
+$ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+$ chmod 0600 ~/.ssh/authorized_keys
+$ ssh localhost
+
+$ ssh-copy-id -i ~/.ssh/id_rsa.pub hduser@slave1	(Datanode1)
+$ ssh-copy-id -i ~/.ssh/id_rsa.pub hduser@slave2	(Datanode2)
+$ ssh-copy-id -i ~/.ssh/id_rsa.pub hduser@slave3	(Datanode3)
+$ ssh-copy-id -i ~/.ssh/id_rsa.pub hduser@slave4	(Datanode4)	
+```
+4. Test the passwordless ssh connection from master to slaves. 
+```
+$ ssh slave1
+```
+5. Configuring master node, namenode, datanodes and slave nodes
+```
+	A) Switch to hduser	(master node)
+		# su - hduser
+
+		$ cd /usr/local/hadoop/etc/hadoop
+
+	B) Edit or create masters file.
+		$ vi masters 
+		Add...			
+			master
+
+	C) Edit slaves file
+		$ vi slaves
+
+		Add:
+			master
+			slave1
+			slave2
+			slave3
+			slave4
+```
