@@ -1,6 +1,5 @@
 ### Prerequisites:
 * Java 8
-* Eclipse J2EE IDE
 * SSH Server
 * Static IP for each node
 
