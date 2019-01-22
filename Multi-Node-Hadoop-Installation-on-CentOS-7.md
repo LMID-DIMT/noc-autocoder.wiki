@@ -5,8 +5,10 @@
 4. Determine the IP address of your master node
 5. Delete any previous data in your namenode and datanode (all nodes)
 ```
-$ rm -rf ~/hadoopdata/hdfs/namenode
-$ rm -rf ~/hadoopdata/hdfs/datanode
+$ cd ~/hadoopdata/hdfs/namenode
+$ rm * -Rf
+$ cd ~/hadoopdata/hdfs/datanode
+$ rm * -Rf
 ```
 
 ### Building Hadoop cluster network with a master node and slave nodes
@@ -76,14 +78,14 @@ $ ssh slave1
 ```
 5. Configuring master node, namenode, datanodes and slave nodes
 ```
-	A) Switch to hduser	(master node)
-		# su - hduser
+	A) Logon to hduser@master	(master node)
+		$ ssh hduser@master
 
 		$ cd /usr/local/hadoop/etc/hadoop
 
 	B) Edit or create masters file.
 		$ vi masters 
-		Add...			
+		Add:			
 			master
 
 	C) Edit slaves file
@@ -95,4 +97,16 @@ $ ssh slave1
 			slave2
 			slave3
 			slave4
+```
+6. Copy (from master) both _masters_ and _slaves_ configuration files to all slaves machine
+
+7. Configure master's _core-site.xml_ (/usr/local/hadoop/etc/hadoop)
+```
+<configuration>
+ <property>
+     <name>fs.defaultFS</name>
+     <value>hdfs://master:9000</value>
+     <description>Master NameNode URI</description>
+ </property>
+</configuration>
 ```
