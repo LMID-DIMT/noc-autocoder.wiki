@@ -64,3 +64,46 @@ $ sudo mv hadoop-2.8.5 /usr/local/hadoop
 ```
 $ sudo chown -R hduser:hduser /usr/local/hadoop
 ```
+6. Update $HOME/.bashrc for hadoop user (hduser)
+```
+$ vi ~/.bashrc
+```
+7. Add Hadoop and Java environment path
+```
+export JAVA_HOME=/usr/java/jdk1.8.0_181 
+export JAVA_JRE=/usr/java/jdk1.8.0_181/jre
+
+# Set Hadoop-related environment variables
+export HADOOP_HOME=/usr/local/hadoop
+# Some convenient aliases and functions for running Hadoop-related commands
+unalias fs &> /dev/null
+alias fs="hadoop fs"
+unalias hls &> /dev/null
+alias hls="fs -ls"
+# Add Hadoop bin/ directory to PATH
+export HADOOP_INSTALL=$HADOOP_HOME
+export HADOOP_MAPRED_HOME=$HADOOP_HOME
+export HADOOP_COMMON_HOME=$HADOOP_HOME
+export HADOOP_HDFS_HOME=$HADOOP_HOME
+export YARN_HOME=$HADOOP_HOME
+export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
+```
+8. Reload and test 
+```
+$ source ~/.bashrc
+$ java -version
+$ echo $PATH
+```
+### Configure Hadoop for single-node
+1. Edit hadoop environment file (_hadoop-env.sh_)
+```
+$ echo $JAVA_HOME	(copy the path for JAVA_HOME)
+$ vi /usr/local/hadoop/etc/hadoop/hadoop-env.sh
+
+Edit export JAVA_HOME...
+
+# The java implementation to use.
+export JAVA_HOME=/usr/java/jdk1.8.0_181
+
+Save and exit (ESC+:wq)
+```
