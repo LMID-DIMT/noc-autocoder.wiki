@@ -94,7 +94,7 @@ $ source ~/.bashrc
 $ java -version
 $ echo $PATH
 ```
-### Configure Hadoop for single-node
+### Single-node Hadoop configuration
 1. Edit hadoop environment file (_hadoop-env.sh_)
 ```
 $ echo $JAVA_HOME	(copy the path for JAVA_HOME)
@@ -107,3 +107,18 @@ export JAVA_HOME=/usr/java/jdk1.8.0_181
 
 Save and exit (ESC+:wq)
 ```
+2. Edit core-site.xml _(/usr/local/hadoop/etc/hadoop)_
+```
+$ vi /usr/local/hadoop/etc/hadoop/core-site.xml
+
+Add:
+
+<configuration>
+ <property>
+  <name>fs.default.name</name>
+  <value>hdfs://localhost:9000</value>
+ </property>
+</configuration>
+
+```
+3. Configure hdfs-site.xml _(/usr/local/hadoop/etc/hadoop)_
