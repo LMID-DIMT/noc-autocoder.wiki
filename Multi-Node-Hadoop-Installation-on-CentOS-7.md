@@ -100,7 +100,7 @@ $ ssh slave1
 ```
 6. Copy (from master) both _masters_ and _slaves_ configuration files to all slaves machine
 
-7. Configure master's _core-site.xml_ (/usr/local/hadoop/etc/hadoop)
+7. Configure master's _core-site.xml_. File path at /usr/local/hadoop/etc/hadoop
 ```
 <configuration>
  <property>
