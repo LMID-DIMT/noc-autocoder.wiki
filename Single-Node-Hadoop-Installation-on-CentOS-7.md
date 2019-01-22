@@ -121,4 +121,35 @@ Add:
 </configuration>
 
 ```
-3. Configure hdfs-site.xml _(/usr/local/hadoop/etc/hadoop)_
+3. Create data folder for HDFS (Hadoop Distributed File System)
+
+Hadoop file system is store in the /tmp folder by default. Best practice is to create a custom path for hdfs directories. Create directory for the main file system. Create subdirectories that will contain these folders that are declared in the value tag (e.g. /home/hduser/hadoopdata/hdfs/) in the hdfs-site.xml.
+```
+$ mkdir -p ~/hadoopdata
+$ cd ~/hadoopdata
+$ mkdir -p hdfs
+$ cd hdfs
+$ mkdir -p namenode
+$ mkdir -p datanode
+```
+4. Configure hdfs-site.xml _(/usr/local/hadoop/etc/hadoop)_
+```
+$ vi /usr/local/hadoop/etc/hadoop/hdfs-site.xml
+
+Add:
+
+<configuration>
+<property>
+ <name>dfs.replication</name>
+ <value>1</value>
+</property>
+<property>
+  <name>dfs.name.dir</name>
+  <value>file:///home/hduser/hadoopdata/hdfs/namenode</value>
+</property>
+<property>
+  <name>dfs.data.dir</name>
+  <value>file:///home/hduser/hadoopdata/hdfs/datanode</value>
+</property>
+</configuration>
+```
