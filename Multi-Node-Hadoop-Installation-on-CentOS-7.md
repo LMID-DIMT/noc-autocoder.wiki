@@ -80,11 +80,11 @@ $ ssh slave1
 ```
 	A) Logon to hduser@master	(master node)
 		$ ssh hduser@master
-
 		$ cd /usr/local/hadoop/etc/hadoop
 
 	B) Edit or create masters file.
 		$ vi masters 
+
 		Add:			
 			master
 
@@ -109,4 +109,23 @@ $ ssh slave1
      <description>Master NameNode URI</description>
  </property>
 </configuration>
+```
+8. Edit _hdfs-site.xml_ (Note: Value of dfs.replication should correspond to the number of nodes)
+```
+<property>
+ <name>dfs.replication</name>
+ <value>5</value>
+</property>
+<property>
+  <name>dfs.namenode.name.dir</name>
+  <value>file:///home/hduser/hadoopdata/hdfs/namenode</value>
+</property>
+<property>
+ <name>dfs.datanode.data.dir</name>
+ <value>file:///home/hduser/hadoopdata/hdfs/datanode</value>
+</property>
+<property>
+ <name>dfs.permissions</name>
+ <value>false</value>
+</property>
 ```
