@@ -206,21 +206,43 @@ $ start-yarn.sh
 4. Check hadoop daemons
 ```
 $ jps
-```
+
     Sample Output:
+
 	1171 SecondaryNameNode
 	1383 ResourceManager
 	1483 NodeManager
 	941 NameNode
 	1037 DataNode
 	1518 Jps
+```
+5. Test Hadoop on a web browser.
 
-5. Test on Hadoop with a web browser
 Allow port 50070 through the firewall.
 ```
 $ sudo firewall-cmd --permanent --add-port=50070/tcp
 $ sudo firewall-cmd --reload
 ```
-Hadoop NameNode starts at port 50070 by default. Access your server on port 50070 on your favorite web browser. For example:
+Hadoop NameNode starts at port 50070 by default. 
+
+Access your server on port 50070 on your favorite web browser. 
+For example:
+
 http://10.14.205.70:50070/ (testing on an external client)
+
 http://localhost:50070/ (testing on the same machine)
+
+6. Allow other Hadoop ports to pass through firewall by repeating step 5.
+
+* Port **8088** - Show information about cluster and all applications
+* Port **50090** - Show details about secondary namenode
+* Port **50075** - Show details about DataNode
+
+7. Stop all Hadoop daemons.
+```
+$ stop-dfs.sh
+$ stop-yarn.sh
+```
+
+
+
