@@ -153,3 +153,74 @@ Add:
 </property>
 </configuration>
 ```
+5. Copy/Edit mapred-site.xml _(/usr/local/hadoop/etc/hadoop)_
+```
+$ cd /usr/local/hadoop/etc/hadoop
+$ cp mapred-site.xml.template mapred-site.xml
+$ vi mapred-site.xml
+
+Add:
+
+<property>
+  <name>mapreduce.framework.name</name>
+  <value>yarn</value>
+</property>
+```
+
+6. Edit yarn-site.xml _(/usr/local/hadoop/etc/hadoop)_
+```
+$ vi yarn-site.xml
+
+Add:
+
+<property>
+  <name>yarn.nodemanager.aux-services</name>
+  <value>mapreduce_shuffle</value>
+</property>
+<property>
+    <name>yarn.nodemanager.pmem-check-enabled</name>
+    <value>false</value>
+</property>
+<property>
+    <name>yarn.nodemanager.vmem-check-enabled</name>
+    <value>false</value>
+</property>
+```
+### Prepare, run and test Hadoop
+1. Format namenode
+```
+$ hdfs namenode -format
+```
+2. Generate a new ssh RSA key for hduser
+```
+$ ssh-keygen -t rsa -P ""
+$ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+$ chmod 0600 ~/.ssh/authorized_keys
+$ ssh localhost
+```
+3. Start Hadoop service
+```
+$ start-dfs.sh
+$ start-yarn.sh
+```
+4. Check hadoop daemons
+```
+$ jps
+```
+    Sample Output:
+	1171 SecondaryNameNode
+	1383 ResourceManager
+	1483 NodeManager
+	941 NameNode
+	1037 DataNode
+	1518 Jps
+
+5. Test on Hadoop with a web browser
+Allow port 50070 through the firewall.
+```
+$ sudo firewall-cmd --permanent --add-port=50070/tcp
+$ sudo firewall-cmd --reload
+```
+Hadoop NameNode starts at port 50070 by default. Access your server on port 50070 on your favorite web browser. For example:
+http://10.14.205.70:50070/ (testing on an external client)
+http://localhost:50070/ (testing on the same machine)
