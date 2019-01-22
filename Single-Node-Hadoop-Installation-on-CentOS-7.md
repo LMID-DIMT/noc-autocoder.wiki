@@ -4,7 +4,7 @@
 * SSH Server
 * Static IP for each node
 
-### Preparing your cluster for Hadoop installation
+### Preparing your node for Hadoop installation
 
 1. Set a static IP address for each node. Edit the network config file for each CentOS 7 node.
 ```
@@ -22,7 +22,7 @@ GATEWAY=10.22.205.91
 DNS1=62.63.111.7
 ```
 
-3. Save and exit _vi_ editor (:wq)
+3. Save and exit _vi_ editor (ESC+:wq)
 
 4. Restart network
 ```
@@ -240,8 +240,8 @@ http://localhost:50070/ (testing on the same machine)
 
 7. Stop all Hadoop daemons.
 ```
-$ stop-dfs.sh
 $ stop-yarn.sh
+$ stop-dfs.sh
 ```
 
 
