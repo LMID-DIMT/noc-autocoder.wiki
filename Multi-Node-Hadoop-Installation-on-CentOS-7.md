@@ -129,3 +129,85 @@ $ ssh slave1
  <value>false</value>
 </property>
 ```
+9. Edit _mapred-site.xml_
+```
+<property>
+ <name>mapreduce.framework.name</name>
+ <value>yarn</value>
+</property>
+```
+10. Edit _yarn-site.xml_
+```
+<property>
+ <name>yarn.nodemanager.aux-services</name>
+ <value>mapreduce_shuffle</value>
+</property>
+<property>
+ <name>yarn.nodemanager.aux-services.mapreduce.shuffle.class</name>
+ <value>org.apache.hadoop.mapred.ShuffleHandler</value>
+</property>
+<property>
+ <name>yarn.nodemanager.pmem-check-enabled</name>
+ <value>false</value>
+</property>
+<property>
+<name>yarn.nodemanager.vmem-check-enabled</name>
+ <value>false</value>
+</property>
+```
+### Prepare the master namenode
+1. Logon to hduser@master
+```
+$ ssh hduser@master
+```
+2. Format namenode
+```
+$ hdfs namenode -format
+```
+### Start the Hadoop cluster
+1. Start the master namenode. This will also automatically start the datanodes on all connected slaves.
+```
+$ start-dfs.sh
+$ start-yarn.sh
+```
+2. Check each node's daemons to verify if running.
+```
+	Master Node
+	 $ ssh hduser@master
+	 $ jps
+
+         Sample Output:
+
+		4577 SecondaryNameNode
+		4737 ResourceManager
+		4851 NodeManager
+		5177 Jps
+		4270 NameNode
+
+	Slave Nodes
+	 $ ssh hduser@slave1
+	 $ jps
+         
+         Sample Output:
+
+		1717 DataNode
+		1814 NodeManager
+		1963 Jps
+
+        Repeat Slave Node test for other slave nodes in the cluster
+```
+### Test, create folders, copy local files to the Hadoop Distributed File System (HDFS)
+1. Create a folder in HDFS
+``` 
+$  hdfs dfs -mkdir /user
+$  hdfs dfs -mkdir /user/servo
+$  hdfs dfs -mkdir /user/servo/raw_data
+```
+2. Copy a local files to HDFS folder
+```
+$ hdfs dfs -copyFromLocal 20_newsgroups /user/servo/raw_data
+$ hdfs dfs -copyFromLocal titanic.csv /user/servo/raw_data 
+```
+3. You can view the HDFS folder structure and the copied files on your web browser.
+
+       http://master:50070
