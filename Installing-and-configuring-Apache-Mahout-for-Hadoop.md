@@ -29,8 +29,12 @@ $ vi ~/.bashrc
 Add:
 	export MAHOUT_HOME=/usr/local/mahout
 	export PATH=$PATH:$SCALA_HOME/bin:$JAVA_HOME:$SPARK_HOME/bin:$MAHOUT_HOME/bin:
-
+```
+7. Reload
+```
 $ source ~/.bashrc
-
-	6. Test Mahout
-		$ mahout version
+```
+8. Test
+```
+$ mahout version
+```
