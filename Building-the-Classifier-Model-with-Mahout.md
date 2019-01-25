@@ -29,7 +29,7 @@ $ mahout seq2sparse -i /user/servo/noc2016/en/workdir/noc2016-seq -o /user/servo
 ```
 $ mahout split -i /user/servo/noc2016/en/workdir/noc2016-vectors/tfidf-vectors --trainingOutput /user/servo/noc2016/en/workdir/noc2016-train-vectors --testOutput /user/servo/noc2016/en/workdir/noc2016-test-vectors --randomSelectionPct 40 --overwrite --sequenceFiles -xm sequential
 ```
-### 6. Training with Naive Bayes algorithm
+### 6. Training with Multinomial Naive Bayes algorithm
 ```
 $ mahout trainnb -i /user/servo/noc2016/en/workdir/noc2016-train-vectors -o /user/servo/noc2016/en/workdir/model80 -li /user/servo/noc2016/en/workdir/labelindex2 -ow
 ```
