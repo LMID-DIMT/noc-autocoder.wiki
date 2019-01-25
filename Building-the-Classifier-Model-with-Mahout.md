@@ -37,7 +37,7 @@ $ mahout trainnb -i /user/servo/noc2016/en/workdir/noc2016-train-vectors -o /use
 ```
 $ mahout testnb -i /user/servo/noc2016/en/workdir/noc2016-train-vectors -m /user/servo/noc2016/en/workdir/model80 -l /user/servo/noc2016/en/workdir/labelindex2 -ow -o /user/servo/noc2016/en/workdir/noc2016-test-vectors
 ```
-### 8. Repeat steps 1 to 7 to build a French classifier model						
+### 8. Repeat steps 1 to 7 to build the French classifier model						
 			
 ### Reference:
 + [https://mahout.apache.org/users/classification/bayesian.html](https://mahout.apache.org/users/classification/bayesian.html)
