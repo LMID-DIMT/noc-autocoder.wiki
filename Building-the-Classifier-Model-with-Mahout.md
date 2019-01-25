@@ -41,7 +41,10 @@ $ mahout testnb -i /user/servo/noc2016/en/workdir/noc2016-train-vectors -m /user
 			
 ### Reference:
 + [https://mahout.apache.org/users/classification/bayesian.html](https://mahout.apache.org/users/classification/bayesian.html)
+
 + [http://mahout.apache.org/users/classification/twenty-newsgroups.html](http://mahout.apache.org/users/classification/twenty-newsgroups.html)
-+[https://www.tutorialspoint.com/mahout/mahout_classification.htm](https://www.tutorialspoint.com/mahout/mahout_classification.htm)
-+[https://social.technet.microsoft.com/wiki/contents/articles/13811.the-hadoop-on-azure-mahout-classification-sample-tutorial.aspx](https://social.technet.microsoft.com/wiki/contents/articles/13811.the-hadoop-on-azure-mahout-classification-sample-tutorial.aspx)
+
++ [https://www.tutorialspoint.com/mahout/mahout_classification.htm](https://www.tutorialspoint.com/mahout/mahout_classification.htm)
+
++ [https://social.technet.microsoft.com/wiki/contents/articles/13811.the-hadoop-on-azure-mahout-classification-sample-tutorial.aspx](https://social.technet.microsoft.com/wiki/contents/articles/13811.the-hadoop-on-azure-mahout-classification-sample-tutorial.aspx)
 
