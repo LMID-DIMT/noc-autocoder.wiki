@@ -16,6 +16,6 @@ Installation guide for a multi-node Hadoop cluster on CentOS 7.
 
 Training the NOC 2016 Autocoder classifier model with Multinomial Naive Bayes algorithm
 
-###% 5. [Productionizing Machine Learning Models](https://github.com/LMID-DIMT/noc-autocoder/wiki/Productionizing-Machine-Learning-Models)
+#### 5. [Productionizing Machine Learning Models](https://github.com/LMID-DIMT/noc-autocoder/wiki/Productionizing-Machine-Learning-Models)
 
 Deploying the NOC Autocoder classifier model to an enterprise-grade production environment (Linux/Java).
