@@ -11,7 +11,7 @@
 
   3. Open Eclipse IDE and import the folder as _Existing Projects into workspace_
  
-  4. Navigate to the source package folder and run TestNaiveBayesClassifier.java in Eclipse
+  4. Navigate to the source package folder and run _TestNaiveBayesClassifier.java_ in Eclipse
 
   5. You can tweak the code and test the model by adding more test documents such as your own CV, free text input, etc.
 
