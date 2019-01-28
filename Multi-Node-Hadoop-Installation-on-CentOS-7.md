@@ -203,7 +203,7 @@ $  hdfs dfs -mkdir /user
 $  hdfs dfs -mkdir /user/servo
 $  hdfs dfs -mkdir /user/servo/raw_data
 ```
-2. Copy a local files to HDFS folder
+2. Copy local files to HDFS folder
 ```
 $ hdfs dfs -copyFromLocal 20_newsgroups /user/servo/raw_data
 $ hdfs dfs -copyFromLocal titanic.csv /user/servo/raw_data 
