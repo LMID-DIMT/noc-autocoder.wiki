@@ -22,7 +22,7 @@ The provided Java class can be easily integrated into any web application contai
 
 ### Scaling Web Services for production
 
-A clustered architecture using a combination of load balancing, multiple server to process the balanced load, and session replication provides horizontal scaling to handle the distribution of network traffic across a group of servers. A practical implementation of a load balancer in an enterprise-grade architecture for production is illustrated below:
+A clustered architecture using a combination of load balancing, multiple server to process the balanced load, and session replication facilitates horizontal scaling implementations to handle the distribution of network traffic across a group of servers. A practical implementation of a load balancer in an enterprise-grade architecture for production is illustrated below:
 
 [Implementation of a load balancer in a cluster architecture](https://github.com/LMID-DIMT/noc-autocoder/blob/master/docs/LMI-Cluster-Architecture.pdf)
 
