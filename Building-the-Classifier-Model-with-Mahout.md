@@ -37,7 +37,45 @@ $ mahout trainnb -i /user/servo/noc2016/en/workdir/noc2016-train-vectors -o /use
 ```
 $ mahout testnb -i /user/servo/noc2016/en/workdir/noc2016-train-vectors -m /user/servo/noc2016/en/workdir/model80 -l /user/servo/noc2016/en/workdir/labelindex2 -ow -o /user/servo/noc2016/en/workdir/noc2016-test-vectors
 ```
-### 8. Repeat steps 1 to 7 to build the French classifier model						
+
+### 8. Evaluating the training model accuracy with Confusion Matrix
+The _mahout testnb_ command outputs a summary of the training set performance, accuracy/reliability statistics and a confusion matrix. A confusion matrix is a table that is often used to describe the performance of a classification model (or "classifier") on a set of test data for which the true values are known.
+
+Training set performance and statistics sample:  	
+
+```
+19/01/30 15:54:42 INFO TestNaiveBayesDriver: Standard NB Results: 
+=======================================================
+Summary
+-------------------------------------------------------
+Correctly Classified Instances          :       1746	   94.7368%
+Incorrectly Classified Instances        :         97	    5.2632%
+Total Classified Instances              :       1843
+
+=======================================================
+Confusion Matrix
+-------------------------------------------------------
+a    	b    	c    	d    	e    	f    	g    	h    	i    	j    	k    	l    	m    	n    	o    	p    	q    	r    	s    	t    	u    	v    	w    	x    	y    	z    	ba   	bb   	bc   	bd   	be   	bf   	bg   	bh   	bi   	bj   	bk   	bl   	bm   	bn   	bo   	bp   	bq   	br   	bs   	bt   	bu   	bv   	bw   	bx   	by   	bz   	ca   	cb   	cc   	cd   	ce   	cf   	cg   	ch   	ci   	cj   	ck   	cl   	cm   	cn   	co   	cp   	cq   	cr   	cs   	ct   	cu   	cv   	cw   	cx   	cy   	cz  ...
+...
+=======================================================
+Statistics
+-------------------------------------------------------
+Kappa                                       0.7173
+Accuracy                                   94.7368%
+Reliability                                93.6466%
+Reliability (standard deviation)            0.1576
+Weighted precision                          0.9603
+Weighted recall                             0.9474
+Weighted F1 score                           0.9456
+
+19/01/30 15:54:42 INFO MahoutDriver: Program took 15565 ms (Minutes: 0.2594166666666667)
+
+```
+(Download the full statistical analysis and the confusion matrix data here)[https://github.com/LMID-DIMT/noc-autocoder/blob/master/docs/confusionMatrix.txt]
+
+
+### 9. Repeat steps 1 to 7 to build the French classifier model						
+					
 	
 
 ***
