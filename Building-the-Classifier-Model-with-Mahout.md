@@ -71,7 +71,7 @@ Weighted F1 score                           0.9456
 19/01/30 15:54:42 INFO MahoutDriver: Program took 15565 ms (Minutes: 0.2594166666666667)
 
 ```
-(Download the full statistical analysis and the confusion matrix data here)[https://github.com/LMID-DIMT/noc-autocoder/blob/master/docs/confusionMatrix.txt]
+[Download the full statistical analysis and the confusion matrix data here](https://github.com/LMID-DIMT/noc-autocoder/blob/master/docs/confusionMatrix.txt)
 
 
 ### 9. Repeat steps 1 to 7 to build the French classifier model						
